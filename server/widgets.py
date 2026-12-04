@@ -1,6 +1,6 @@
 # Parse widgets: extra .lua widgets every worker runs in every parse. They're files in a folder beside the
-# database, readable only by the server's user and outside the database, so its backup in R2 never holds
-# them; a rebuilt server starts without them. Workers get them through their authenticated API only.
+# database, readable only by the server's user and outside the database; a rebuilt server starts without
+# them. Workers get them through their authenticated API only.
 # A worker without the current set takes no jobs; a parse made with another set shows as missing them.
 import hashlib, os, re, shutil, tempfile, threading
 from pathlib import Path
