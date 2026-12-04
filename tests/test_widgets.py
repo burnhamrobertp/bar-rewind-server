@@ -27,10 +27,10 @@ class Widgets(WorkerTest):
         self.assertEqual(["a_widget.lua", "b_widget.lua"], [f["name"] for f in listed["files"]])
         self.assertNotIn("text", listed["files"][0])
 
-    def test_the_set_stays_out_of_the_database_so_its_backup_never_has_it(self):
-        self.upload([{"name": "a_widget.lua", "text": "-- kept off the backup"}])
+    def test_the_set_stays_out_of_the_database(self):
+        self.upload([{"name": "a_widget.lua", "text": "-- kept out of the database"}])
         with open(db._path, "rb") as f:
-            self.assertNotIn(b"kept off the backup", f.read())
+            self.assertNotIn(b"kept out of the database", f.read())
         self.assertEqual(["a_widget.lua"], [p.name for p in widgets.folder().iterdir()])
         self.call("DELETE", "/api/widgets/a_widget.lua", cookie=self.admin)
         self.assertEqual([], list(widgets.folder().iterdir()))

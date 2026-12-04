@@ -14,7 +14,6 @@ browser --Cloudflare--> tunnel --> python -m server (one EC2 box, no open ports)
                                      the site, the API, the worker API; state in SQLite
 worker  --Cloudflare--> tunnel -->   enroll, heartbeat, claim, report
 worker, player --> R2               presigned uploads and downloads only: nobody but the server holds a key
-SQLite --Litestream--> R2           continuous backup, restored on a fresh box
 ```
 
 - A worker enrolls once: it picks a random id (a UUID), shows a code and opens the site, where its owner
@@ -39,7 +38,7 @@ Once:
 1. A Discord application at https://discord.com/developers/applications, with
    `https://$DOMAIN/api/callback` (default bar-rewind.robotofham.com) as an OAuth2 redirect.
 2. An R2 bucket, an Object Read & Write API token for it, and a lifecycle rule deleting `curves/` and
-   `logs/` after 60 days (leave `backup/` alone: it's the database backup, encrypted with the `backup-key` in SSM, so keep that too).
+   `logs/` after 60 days.
 3. A Cloudflare Tunnel (Zero Trust > Networks > Tunnels) whose public hostname is `$DOMAIN`, pointing at
    `http://localhost:8080`.
 
